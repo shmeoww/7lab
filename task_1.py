@@ -11,6 +11,18 @@ cur.execute('''
     )
 ''')
 
+cur.execute('''
+    CREATE TABLE IF NOT EXISTS cities (
+        id INTEGER PRIMARY KEY,
+        city TEXT
+    )
+''')
+
+cur.execute("DELETE FROM cities")
+cities_data = [('Тула',), ('Москва',)]
+cur.executemany("INSERT INTO cities (city) VALUES (?)", cities_data)
+conn.commit()
+
 cur.execute("DELETE FROM users")
 users_data = [('Даша', 20), ('Иван', 30), ('Мария', 22)]
 cur.executemany("INSERT INTO users (name, age) VALUES (?, ?)", users_data)
