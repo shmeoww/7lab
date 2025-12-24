@@ -1,0 +1,1 @@
+uvicorn task_2_hard.main:app --reload --port 8000

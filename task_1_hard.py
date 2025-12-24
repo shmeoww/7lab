@@ -1,6 +1,6 @@
 import sqlite3
 
-conn = sqlite3.connect('laba7.db')
+conn = sqlite3.connect('lab7.db')
 cur = conn.cursor()
 
 try:
